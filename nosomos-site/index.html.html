@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nó-Somos — Pitches de Venda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #0f0e0c;
+  --deep:      #1a1814;
+  --charcoal:  #2e2b26;
+  --warm-mid:  #5c5448;
+  --warm-light:#9c8f7e;
+  --sand:      #c8b89a;
+  --cream:     #f0e9dc;
+  --paper:     #faf6ef;
+  --thread-a:  #c17f3e;  /* burnt amber — RH */
+  --thread-b:  #4a7c6f;  /* forest green — Diretor */
+  --thread-c:  #7b5ea7;  /* deep violet — Dono */
+  --white:     #ffffff;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── TEXTURE OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,   transparent, transparent 39px, rgba(15,14,12,.04) 40px),
+    repeating-linear-gradient(90deg,  transparent, transparent 39px, rgba(15,14,12,.03) 40px);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top:0; z-index:100;
+  background: rgba(250,246,239,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15,14,12,.08);
+  padding: 14px 40px;
+  display: flex; align-items:center; gap:32px; flex-wrap:wrap;
+}
+.nav-brand {
+  font-family:'Cormorant Garamond', serif;
+  font-size:20px; font-weight:600;
+  color: var(--ink); letter-spacing:.5px;
+  margin-right:auto;
+}
+.nav-brand span { color: var(--thread-a); }
+nav a {
+  font-size:13px; font-weight:500; letter-spacing:.5px;
+  text-decoration:none; color: var(--warm-mid);
+  text-transform:uppercase;
+  transition: color .2s;
+}
+nav a:hover { color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding: 80px 40px;
+  overflow:hidden;
+}
+
+/* woven SVG background */
+.hero-weave {
+  position:absolute; inset:0;
+  opacity:.06; pointer-events:none;
+}
+
+.hero-eyebrow {
+  font-size:11px; letter-spacing:4px; text-transform:uppercase;
+  color: var(--thread-a); font-weight:600;
+  margin-bottom:24px;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(56px,9vw,110px);
+  font-weight:600; line-height:.95;
+  color: var(--ink); letter-spacing:-2px;
+  margin-bottom:16px;
+}
+.hero h1 em {
+  font-style:italic; color: var(--thread-a);
+}
+.hero-sub {
+  font-size: clamp(16px,2vw,19px);
+  color: var(--warm-mid);
+  max-width:520px; line-height:1.6;
+  margin-bottom:12px;
+}
+.hero-descriptor {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size: clamp(15px,1.8vw,18px);
+  color: var(--warm-light);
+  margin-bottom:52px;
+}
+.hero-pills {
+  display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+}
+.pill {
+  padding:11px 26px; border-radius:4px;
+  font-size:13px; font-weight:500; letter-spacing:.5px;
+  text-decoration:none; border:1.5px solid; cursor:pointer;
+  transition: all .25s;
+  text-transform:uppercase;
+}
+.pill-a { border-color:var(--thread-a); color:var(--thread-a); }
+.pill-a:hover { background:var(--thread-a); color:var(--white); }
+.pill-b { border-color:var(--thread-b); color:var(--thread-b); }
+.pill-b:hover { background:var(--thread-b); color:var(--white); }
+.pill-c { border-color:var(--thread-c); color:var(--thread-c); }
+.pill-c:hover { background:var(--thread-c); color:var(--white); }
+
+/* ── SECTION WRAPPER ── */
+.pitch {
+  position:relative; z-index:1;
+  max-width:860px; margin:0 auto;
+  padding: 100px 40px;
+  border-bottom: 1px solid rgba(15,14,12,.08);
+}
+
+/* ── PROFILE HEADER ── */
+.pitch-header {
+  display:grid; grid-template-columns:auto 1fr;
+  gap:24px; align-items:start;
+  margin-bottom:64px;
+}
+.profile-index {
+  font-family:'Cormorant Garamond', serif;
+  font-size:80px; font-weight:400; line-height:1;
+  opacity:.1; color:var(--ink);
+  user-select:none;
+}
+.profile-info {}
+.profile-eyebrow {
+  font-size:11px; letter-spacing:4px; text-transform:uppercase;
+  margin-bottom:6px; font-weight:600;
+}
+.profile-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(30px,4vw,44px); font-weight:600;
+  color:var(--ink); line-height:1.1; margin-bottom:8px;
+}
+.profile-lens {
+  font-size:15px; color:var(--warm-mid);
+  font-style:italic;
+}
+
+/* ── HOOK ── */
+.hook {
+  padding:36px 40px;
+  border-radius:2px;
+  margin-bottom:56px;
+  position:relative;
+}
+.hook::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:4px; border-radius:2px;
+}
+.hook-label {
+  font-size:10px; letter-spacing:4px; text-transform:uppercase;
+  opacity:.45; margin-bottom:16px; font-weight:600;
+}
+.hook p {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(20px,2.5vw,26px);
+  line-height:1.55; color:var(--ink);
+  font-weight:400; margin:0;
+}
+
+.hook-a { background:rgba(193,127,62,.07); }
+.hook-a::before { background:var(--thread-a); }
+.hook-b { background:rgba(74,124,111,.07); }
+.hook-b::before { background:var(--thread-b); }
+.hook-c { background:rgba(123,94,167,.07); }
+.hook-c::before { background:var(--thread-c); }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-size:10px; letter-spacing:4px; text-transform:uppercase;
+  font-weight:600; margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-label::after {
+  content:''; flex:1; height:1px; background:currentColor; opacity:.2;
+}
+
+/* ── BLOCKS ── */
+.block { margin-bottom:56px; }
+
+h2 {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(24px,3vw,32px);
+  font-weight:600; line-height:1.25;
+  color:var(--ink); margin-bottom:20px;
+}
+p {
+  font-size:16px; line-height:1.8;
+  color:var(--charcoal); margin-bottom:18px;
+}
+strong { color:var(--ink); font-weight:600; }
+
+/* ── DATA CARDS ── */
+.data-row {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(155px,1fr));
+  gap:2px; margin-bottom:48px;
+  background: rgba(15,14,12,.06);
+  border-radius:4px; overflow:hidden;
+}
+.data-card {
+  padding:28px 22px;
+  background:var(--paper);
+  text-align:center;
+}
+.data-number {
+  font-family:'Cormorant Garamond', serif;
+  font-size:42px; font-weight:600; line-height:1;
+  margin-bottom:10px;
+}
+.data-desc {
+  font-size:13px; color:var(--warm-mid); line-height:1.5;
+}
+
+/* ── PROBLEMS ── */
+.problem-list { list-style:none; margin-bottom:40px; }
+.problem-list li {
+  padding:16px 16px 16px 44px;
+  position:relative;
+  border-bottom:1px solid rgba(15,14,12,.06);
+  font-size:15px; line-height:1.6; color:var(--charcoal);
+}
+.problem-list li:first-child { border-top:1px solid rgba(15,14,12,.06); }
+.problem-list li::before {
+  content:'×';
+  position:absolute; left:16px;
+  font-size:16px; font-weight:600;
+  opacity:.35;
+}
+
+/* ── STEPS ── */
+.step-grid { display:grid; gap:2px; margin-bottom:40px; background:rgba(15,14,12,.06); border-radius:4px; overflow:hidden; }
+.step-card {
+  display:grid; grid-template-columns:48px 1fr;
+  gap:0; background:var(--paper);
+}
+.step-num {
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size:22px; font-weight:600;
+  opacity:.25; border-right:1px solid rgba(15,14,12,.06);
+}
+.step-body { padding:22px 24px; }
+.step-title { font-weight:600; color:var(--ink); font-size:15px; margin-bottom:6px; }
+.step-desc { font-size:14px; color:var(--warm-mid); line-height:1.6; margin:0; }
+
+/* ── PRODUCTS ── */
+.products-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+  gap:2px; background:rgba(15,14,12,.06); border-radius:4px; overflow:hidden;
+  margin-bottom:40px;
+}
+.product-card {
+  padding:28px 24px; background:var(--paper);
+  transition: background .2s;
+}
+.product-card:hover { background:var(--cream); }
+.product-icon { font-size:24px; margin-bottom:14px; }
+.product-name { font-weight:600; color:var(--ink); font-size:15px; margin-bottom:8px; }
+.product-desc { font-size:13px; color:var(--warm-mid); line-height:1.6; margin:0; }
+
+/* ── THREAD DIAGRAM ── */
+.thread-diagram {
+  margin:40px 0;
+  padding:36px;
+  background:var(--cream);
+  border-radius:4px;
+  overflow:hidden;
+}
+.thread-diagram h3 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:20px; margin-bottom:24px;
+  color:var(--ink);
+}
+.thread-steps {
+  display:flex; gap:0; position:relative;
+  overflow-x:auto; padding-bottom:4px;
+}
+.thread-step {
+  flex:1; min-width:120px; text-align:center;
+  padding:16px 8px;
+  position:relative;
+}
+.thread-step::after {
+  content:'→';
+  position:absolute; right:-12px; top:50%;
+  transform:translateY(-50%);
+  font-size:18px; opacity:.25;
+}
+.thread-step:last-child::after { display:none; }
+.t-dot {
+  width:36px; height:36px; border-radius:50%;
+  margin:0 auto 10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:600; color:var(--white);
+}
+.t-label { font-size:12px; font-weight:600; color:var(--ink); margin-bottom:4px; line-height:1.3; }
+.t-sub { font-size:11px; color:var(--warm-mid); line-height:1.4; }
+
+/* ── QUOTE ── */
+.quote-block {
+  margin:40px 0;
+  padding:32px 36px;
+  position:relative;
+}
+.quote-block::before {
+  content:'"';
+  font-family:'Cormorant Garamond', serif;
+  font-size:120px; line-height:1;
+  position:absolute; top:-10px; left:20px;
+  opacity:.08; color:var(--ink);
+  pointer-events:none;
+}
+.quote-block blockquote {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(18px,2vw,22px);
+  line-height:1.6; color:var(--ink);
+  font-style:italic; margin-bottom:16px;
+}
+.quote-source {
+  font-size:12px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--warm-light);
+}
+
+/* ── KPI LIST ── */
+.kpi-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:2px; background:rgba(15,14,12,.06);
+  border-radius:4px; overflow:hidden; margin-bottom:40px;
+}
+.kpi-card {
+  padding:22px 20px; background:var(--paper);
+}
+.kpi-name { font-weight:600; font-size:14px; color:var(--ink); margin-bottom:4px; }
+.kpi-desc { font-size:13px; color:var(--warm-mid); line-height:1.5; }
+
+/* ── CTA ── */
+.cta-block {
+  margin-top:56px; padding:48px 40px;
+  border-radius:4px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.cta-a { background:linear-gradient(135deg, rgba(193,127,62,.12), rgba(193,127,62,.04)); border:1.5px solid rgba(193,127,62,.3); }
+.cta-b { background:linear-gradient(135deg, rgba(74,124,111,.12), rgba(74,124,111,.04)); border:1.5px solid rgba(74,124,111,.3); }
+.cta-c { background:linear-gradient(135deg, rgba(123,94,167,.12), rgba(123,94,167,.04)); border:1.5px solid rgba(123,94,167,.3); }
+.cta-block h3 {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(22px,3vw,28px); color:var(--ink);
+  font-weight:600; margin-bottom:14px;
+}
+.cta-block p { font-size:15px; max-width:460px; margin:0 auto 32px; }
+.cta-btn {
+  display:inline-block; padding:14px 36px; border-radius:3px;
+  font-size:14px; font-weight:600; letter-spacing:.5px;
+  text-decoration:none; text-transform:uppercase;
+  transition: all .25s;
+}
+.btn-a { background:var(--thread-a); color:var(--white); }
+.btn-a:hover { background:#a86c30; transform:translateY(-2px); box-shadow:0 8px 24px rgba(193,127,62,.3); }
+.btn-b { background:var(--thread-b); color:var(--white); }
+.btn-b:hover { background:#3a6459; transform:translateY(-2px); box-shadow:0 8px 24px rgba(74,124,111,.3); }
+.btn-c { background:var(--thread-c); color:var(--white); }
+.btn-c:hover { background:#6a4e94; transform:translateY(-2px); box-shadow:0 8px 24px rgba(123,94,167,.3); }
+.cta-contact { margin-top:16px; font-size:13px; color:var(--warm-light); }
+
+/* ── DIVIDER ── */
+.pitch-divider {
+  max-width:860px; margin:0 auto;
+  padding:40px;
+  display:flex; align-items:center; gap:16px;
+  opacity:.25;
+}
+.pitch-divider::before, .pitch-divider::after {
+  content:''; flex:1; height:1px; background:var(--ink);
+}
+.pitch-divider span { font-size:18px; }
+
+/* ── FOOTER ── */
+footer {
+  position:relative; z-index:1;
+  text-align:center; padding:60px 40px;
+  border-top:1px solid rgba(15,14,12,.08);
+}
+.footer-brand {
+  font-family:'Cormorant Garamond', serif;
+  font-size:28px; font-weight:600; color:var(--ink);
+  margin-bottom:12px;
+}
+.footer-tagline {
+  font-size:14px; color:var(--warm-light);
+  font-style:italic; margin-bottom:24px;
+}
+.footer-contact {
+  font-size:13px; color:var(--warm-mid);
+  letter-spacing:1px;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity:0; transform:translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* accent color helpers per section */
+.pitch-a .sec-label    { color:var(--thread-a); }
+.pitch-a .data-number  { color:var(--thread-a); }
+.pitch-a .profile-eyebrow { color:var(--thread-a); }
+.pitch-a .problem-list li::before { color:var(--thread-a); }
+.pitch-a .t-dot        { background:var(--thread-a); }
+
+.pitch-b .sec-label    { color:var(--thread-b); }
+.pitch-b .data-number  { color:var(--thread-b); }
+.pitch-b .profile-eyebrow { color:var(--thread-b); }
+.pitch-b .problem-list li::before { color:var(--thread-b); }
+.pitch-b .t-dot        { background:var(--thread-b); }
+
+.pitch-c .sec-label    { color:var(--thread-c); }
+.pitch-c .data-number  { color:var(--thread-c); }
+.pitch-c .profile-eyebrow { color:var(--thread-c); }
+.pitch-c .problem-list li::before { color:var(--thread-c); }
+.pitch-c .t-dot        { background:var(--thread-c); }
+
+@media(max-width:640px){
+  nav { padding:14px 20px; gap:16px; }
+  .pitch { padding:70px 20px; }
+  .hook { padding:28px 22px; }
+  .cta-block { padding:36px 22px; }
+  .thread-diagram { padding:24px 18px; }
+  .quote-block { padding:28px 20px; }
+  .pitch-header { grid-template-columns:1fr; }
+  .profile-index { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Nó<span>-</span>Somos</span>
+  <a href="#rh">RH</a>
+  <a href="#diretor">Diretor</a>
+  <a href="#dono">Dono</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-weave" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="warp" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+        <line x1="20" y1="0" x2="20" y2="40" stroke="#0f0e0c" stroke-width="1"/>
+        <line x1="0" y1="20" x2="40" y2="20" stroke="#0f0e0c" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#warp)"/>
+    <line x1="0" y1="200" x2="1200" y2="600" stroke="#c17f3e" stroke-width="1.5"/>
+    <line x1="0" y1="400" x2="1200" y2="100" stroke="#4a7c6f" stroke-width="1.5"/>
+    <line x1="200" y1="0" x2="800" y2="800" stroke="#7b5ea7" stroke-width="1.5"/>
+  </svg>
+
+  <p class="hero-eyebrow">Desenvolvimento Organizacional · Inteligência Coletiva</p>
+  <h1>Nó<em>-Somos</em></h1>
+  <p class="hero-sub">Tecemos as condições para que equipes cooperem de verdade, inovem com inteligência coletiva e entreguem mais — juntas.</p>
+  <p class="hero-descriptor">Lucas Porto · Tecelão de fios da interdependência, das relações e da inteligência coletiva</p>
+  <div class="hero-pills">
+    <a href="#rh"      class="pill pill-a">Para o RH</a>
+    <a href="#diretor" class="pill pill-b">Para o Diretor</a>
+    <a href="#dono"    class="pill pill-c">Para o Dono</a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PITCH 1 — RH
+══════════════════════════════════════ -->
+<section class="pitch pitch-a" id="rh">
+
+  <div class="pitch-header reveal">
+    <div class="profile-index">01</div>
+    <div class="profile-info">
+      <div class="profile-eyebrow">Profissional de RH</div>
+      <div class="profile-title">Seu time precisa mais do que um workshop motivacional.</div>
+      <div class="profile-lens">"Isso vai resolver meu problema — e eu consigo medir?"</div>
+    </div>
+  </div>
+
+  <!-- HOOK -->
+  <div class="hook hook-a reveal">
+    <div class="hook-label">Ponto de partida</div>
+    <p>Em uma empresa de 500 pessoas, se cada colaborador gasta apenas 2 horas por semana resolvendo conflitos, você perde o equivalente a <strong>40 profissionais em tempo produtivo — todo ano.</strong> Isso sem contar o custo invisível: engajamento que cai, talentos que saem e clima que deteriora silenciosamente.</p>
+  </div>
+
+  <!-- DADOS -->
+  <div class="block reveal">
+    <div class="sec-label">Os números que sustentam a conversa</div>
+    <div class="data-row">
+      <div class="data-card">
+        <div class="data-number">85%</div>
+        <div class="data-desc">dos trabalhadores lidam com algum conflito no trabalho (CPP Research)</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">23%</div>
+        <div class="data-desc">das pessoas estão de fato engajadas no trabalho. 77% estão presentes fisicamente, ausentes mentalmente (Gallup)</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">#1</div>
+        <div class="data-desc">fator de alta performance não é salário nem meta — é segurança psicológica (Google / Amy Edmondson)</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">104h</div>
+        <div class="data-desc">por ano gastas por colaborador lidando com conflitos. Multiplique pelo seu headcount</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DORES -->
+  <div class="block reveal">
+    <div class="sec-label">O que você enfrenta no dia a dia</div>
+    <h2>Você já sabe onde dói. O desafio é encontrar o que muda de verdade.</h2>
+    <ul class="problem-list">
+      <li>Conflitos internos recorrentes que voltam depois de qualquer treinamento pontual</li>
+      <li>Engajamento que sobe nos eventos e desaparece na semana seguinte</li>
+      <li>Times em silos — áreas que não se falam, decisões que travam</li>
+      <li>Alta rotatividade nos times que mais custam para repor</li>
+      <li>Pesquisa de clima que aponta problemas mas não entrega caminhos</li>
+      <li>Integração de novos colaboradores que não gera pertencimento real</li>
+    </ul>
+  </div>
+
+  <!-- METODOLOGIA -->
+  <div class="block reveal">
+    <div class="sec-label">Como o Nó-Somos trabalha</div>
+    <h2>Seu time aprende cooperando na prática — não sentado em sala de aula.</h2>
+    <p>Usamos a <strong>Metodologia Trama Cooperativa</strong>, inspirada na Pedagogia da Cooperação. Cada intervenção é desenhada artesanalmente para o seu contexto — não existe fórmula única, existe escuta e precisão.</p>
+    <div class="thread-diagram">
+      <h3>Trama Cooperativa — os 5 movimentos</h3>
+      <div class="thread-steps">
+        <div class="thread-step">
+          <div class="t-dot">1</div>
+          <div class="t-label">Primeiro Fio</div>
+          <div class="t-sub">Escuta dos líderes e RH. Mapeamento do estado atual e do estado desejado.</div>
+        </div>
+        <div class="thread-step">
+          <div class="t-dot">2</div>
+          <div class="t-label">Urdidura</div>
+          <div class="t-sub">Conexão genuína do grupo. Contrato de convivência e segurança psicológica.</div>
+        </div>
+        <div class="thread-step">
+          <div class="t-dot">3</div>
+          <div class="t-label">Tensão e Trama</div>
+          <div class="t-sub">Inquietações vêm à tona. Jogos cooperativos que ativam confiança real.</div>
+        </div>
+        <div class="thread-step">
+          <div class="t-dot">4</div>
+          <div class="t-label">Tecelagem</div>
+          <div class="t-sub">Deliberação participativa. O time constrói e assume um projeto cooperativo concreto.</div>
+        </div>
+        <div class="thread-step">
+          <div class="t-dot">5</div>
+          <div class="t-label">Nó Final</div>
+          <div class="t-sub">Realização e integração na rotina. Os aprendizados não ficam na gaveta.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="block reveal">
+    <div class="sec-label">Formatos disponíveis</div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">🧩</div>
+        <div class="product-name">Workshops & Treinamentos</div>
+        <div class="product-desc">1h a 4h. Temas: Gestão de Conflitos, CNV, Segurança Psicológica, Reuniões Efetivas, Comunicação, Inteligência Emocional. Selecionados para a dor específica do seu time.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🎯</div>
+        <div class="product-name">Sprint Cooperativo</div>
+        <div class="product-desc">3 encontros de 2h. O time enfrenta um desafio real usando inteligência coletiva e entrega um projeto cooperativo com dono e prazo.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🌱</div>
+        <div class="product-name">Liderança, Cultura e Encantamento</div>
+        <div class="product-desc">Programa para líderes que precisam conduzir times com mais autonomia, confiança e propósito — e que querem encantar seus clientes internos e externos.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🏗️</div>
+        <div class="product-name">Design Organizacional</div>
+        <div class="product-desc">Para momentos de fusão, reorganização ou transição cultural. Revisão de governança, cultura e processos de decisão com participação real dos times.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="block reveal">
+    <div class="sec-label">O que você mede depois</div>
+    <h2>Definimos os indicadores antes de começar — não depois.</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-name">Engajamento</div>
+        <div class="kpi-desc">Pulso antes e depois. Variação mensurável.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Clima organizacional</div>
+        <div class="kpi-desc">Segurança psicológica, confiança entre áreas.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Retenção</div>
+        <div class="kpi-desc">Redução do turnover voluntário nos times atendidos.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Produtividade</div>
+        <div class="kpi-desc">Decisões mais ágeis, menos retrabalho por ruído.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Colaboração entre áreas</div>
+        <div class="kpi-desc">Projetos transversais que saíram do papel.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Feedbacks qualitativos</div>
+        <div class="kpi-desc">Depoimentos reais que cabem no seu relatório.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block reveal">
+    <blockquote>"O principal fator de alta performance em equipes não é bônus nem meta. É a segurança psicológica — a certeza de que posso falar, errar e contribuir sem medo."</blockquote>
+    <div class="quote-source">Amy Edmondson · Harvard Business School</div>
+  </div>
+
+  <div class="cta-block cta-a reveal">
+    <h3>Uma conversa de 30 minutos para entender o desafio do seu time.</h3>
+    <p>Sem apresentação genérica. Escuta real, proposta personalizada.</p>
+    <a href="https://wa.me/5511930283210" class="cta-btn btn-a">Falar com Lucas Porto</a>
+    <div class="cta-contact">(11) 93028-3210 · @oportodolucas</div>
+  </div>
+
+</section>
+
+<div class="pitch-divider"><span>✦</span></div>
+
+
+<!-- ══════════════════════════════════════
+     PITCH 2 — DIRETOR
+══════════════════════════════════════ -->
+<section class="pitch pitch-b" id="diretor">
+
+  <div class="pitch-header reveal">
+    <div class="profile-index">02</div>
+    <div class="profile-info">
+      <div class="profile-eyebrow">Diretor</div>
+      <div class="profile-title">Times que cooperam melhor entregam mais e travam menos.</div>
+      <div class="profile-lens">"Qual o impacto real no resultado do negócio?"</div>
+    </div>
+  </div>
+
+  <!-- HOOK -->
+  <div class="hook hook-b reveal">
+    <div class="hook-label">Ponto de partida</div>
+    <p>Em uma empresa de 500 pessoas, <strong>52.000 horas por ano são consumidas resolvendo conflitos</strong> que poderiam nunca ter surgido. Isso equivale a 25 profissionais trabalhando o ano inteiro — sem produzir nada novo. Esse é o custo da desconexão interna. E ele não aparece em nenhum relatório financeiro.</p>
+  </div>
+
+  <!-- DADOS -->
+  <div class="block reveal">
+    <div class="sec-label">O que a pesquisa mostra</div>
+    <div class="data-row">
+      <div class="data-card">
+        <div class="data-number">+35%</div>
+        <div class="data-desc">mais produtividade em empresas com alta colaboração entre times (McKinsey & Company)</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">5×</div>
+        <div class="data-desc">maior geração de inovação quando inteligência coletiva é ativada vs. soluções individuais (HBR)</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">77%</div>
+        <div class="data-desc">dos colaboradores não estão engajados — estão presentes, mas não entregando seu potencial real (Gallup)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DORES -->
+  <div class="block reveal">
+    <div class="sec-label">Onde o negócio está travado</div>
+    <h2>Não é falta de talento. É falta de um sistema de cooperação.</h2>
+    <p>Você tem profissionais capazes. O que falta é a <strong>estrutura para que eles trabalhem juntos de forma inteligente</strong> — decidindo com mais agilidade, inovando com menos atrito, entregando mais com os recursos que já têm.</p>
+    <ul class="problem-list">
+      <li>Times em silos — áreas que duplicam esforço e não se comunicam</li>
+      <li>Decisões lentas: centralizam demais ou ninguém assume protagonismo</li>
+      <li>Inovação que fica na caixa de sugestões e nunca vira projeto</li>
+      <li>Alta rotatividade nos times estratégicos — e o custo de reposição que você já conhece</li>
+      <li>Projetos entre áreas que travam por falta de confiança mútua e alinhamento real</li>
+      <li>Reuniões longas, sem dono, sem decisão, sem saída</li>
+    </ul>
+  </div>
+
+  <!-- PROPOSTA DE VALOR -->
+  <div class="block reveal">
+    <div class="sec-label">O que o Nó-Somos entrega para o negócio</div>
+    <h2>Não entregamos relatório. Entramos com o time e mudamos como ele funciona.</h2>
+    <p>Nosso trabalho é criar as condições para que a <strong>inteligência coletiva do seu time emerja</strong> e se transforme em resultado concreto — projetos que saem do papel, decisões que avançam, inovação que vem de dentro.</p>
+    <p>A Metodologia <strong>Trama Cooperativa</strong> é modular: de uma intervenção de 6 horas a um processo de transformação cultural de meses. O ponto de entrada é calibrado ao tamanho e urgência do seu desafio.</p>
+
+    <div class="step-grid">
+      <div class="step-card">
+        <div class="step-num">→</div>
+        <div class="step-body">
+          <div class="step-title">Diagnóstico de Cultura e Relações</div>
+          <div class="step-desc">Mapeamos onde estão os nós que travam: como o time decide, onde estão os conflitos latentes, o que impede a cooperação entre áreas. Entregamos o estado desejado junto com a liderança — não sobre ela.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">→</div>
+        <div class="step-body">
+          <div class="step-title">Intervenções Práticas com Entregáveis Claros</div>
+          <div class="step-desc">Cada ação tem objetivo definido, indicadores acordados e saída concreta. Sprint Cooperativo para inovar. Workshops para desenvolver competências. Facilitação de reuniões estratégicas para decisões mais ágeis.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">→</div>
+        <div class="step-body">
+          <div class="step-title">Desenvolvimento de Liderança Facilitadora</div>
+          <div class="step-desc">Líderes que facilitam tomam decisões mais rápido, têm times mais autônomos e perdem menos talentos. Desenvolvemos essa competência com prática real — não com conceito em slide.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">→</div>
+        <div class="step-body">
+          <div class="step-title">Integração na Operação</div>
+          <div class="step-desc">Os novos padrões de cooperação são integrados nas rotinas reais: reuniões, tomada de decisão, gestão de conflitos. O resultado não fica na memória do evento — vira prática.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="block reveal">
+    <div class="sec-label">Portfólio de soluções</div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">⚡</div>
+        <div class="product-name">Sprint Cooperativo</div>
+        <div class="product-desc">Resolve um desafio estratégico usando a inteligência coletiva do time. 3 encontros de 2h. Entrega: projeto cooperativo com dono, prazo e responsabilidade distribuída.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🧭</div>
+        <div class="product-name">Design Organizacional</div>
+        <div class="product-desc">Revisão de governança, cultura e liderança. Para empresas em crescimento acelerado, fusão de equipes ou transição de modelo de gestão. Do macro estratégico ao micro das rotinas.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🌿</div>
+        <div class="product-name">Liderança, Cultura e Encantamento</div>
+        <div class="product-desc">Programa para líderes que querem engajar equipes, reduzir turnover e entregar uma experiência diferenciada para clientes internos e externos.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🎓</div>
+        <div class="product-name">Workshops & Treinamentos</div>
+        <div class="product-desc">Reuniões Efetivas, Tomada de Decisão Participativa, Gestão de Conflitos, Agilidade Cooperativa. Módulos isolados ou combinados em trilha.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RETORNO -->
+  <div class="block reveal">
+    <div class="sec-label">O retorno que você consegue medir</div>
+    <h2>Cada intervenção tem indicadores acordados antes de começar.</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-name">Velocidade de decisão</div>
+        <div class="kpi-desc">Menos reuniões para aprovar o que já estava pronto para avançar.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Inovação interna</div>
+        <div class="kpi-desc">Projetos gerados coletivamente que saíram do papel.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Retenção de talentos</div>
+        <div class="kpi-desc">Redução de turnover nos times de maior impacto.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Produtividade colaborativa</div>
+        <div class="kpi-desc">Menos retrabalho por desalinhamento e comunicação falha.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Colaboração entre áreas</div>
+        <div class="kpi-desc">Projetos transversais que antes travavam agora avançam.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Engajamento</div>
+        <div class="kpi-desc">Times mais motivados entregam mais e custam menos para manter.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block reveal">
+    <blockquote>"Inovação não vem de indivíduos isolados, mas de interações de qualidade. Essa é a genialidade coletiva."</blockquote>
+    <div class="quote-source">Harvard Business Review</div>
+  </div>
+
+  <div class="cta-block cta-b reveal">
+    <h3>30 minutos para entender onde o seu time está travado.</h3>
+    <p>Uma conversa direta. Sem apresentação genérica. Com uma proposta personalizada para o seu desafio específico.</p>
+    <a href="https://wa.me/5511930283210" class="cta-btn btn-b">Falar com Lucas Porto</a>
+    <div class="cta-contact">(11) 93028-3210 · @oportodolucas</div>
+  </div>
+
+</section>
+
+<div class="pitch-divider"><span>✦</span></div>
+
+
+<!-- ══════════════════════════════════════
+     PITCH 3 — DONO
+══════════════════════════════════════ -->
+<section class="pitch pitch-c" id="dono">
+
+  <div class="pitch-header reveal">
+    <div class="profile-index">03</div>
+    <div class="profile-info">
+      <div class="profile-eyebrow">Dono da Empresa</div>
+      <div class="profile-title">Construímos a cultura que sustenta o crescimento da sua empresa.</div>
+      <div class="profile-lens">"Posso confiar? Faz sentido para o que eu estou construindo?"</div>
+    </div>
+  </div>
+
+  <!-- HOOK -->
+  <div class="hook hook-c reveal">
+    <div class="hook-label">Ponto de partida</div>
+    <p>Você construiu uma empresa com muito esforço. Chegou em 500 pessoas. E em algum momento percebeu que <strong>o jeito que funcionava com 50 não funciona mais</strong> — e que a cultura que você quer não se instala sozinha. Ela precisa ser tecida, com intenção, fio a fio.</p>
+  </div>
+
+  <!-- PROBLEMA REAL DO DONO -->
+  <div class="block reveal">
+    <div class="sec-label">O que você está enfrentando de verdade</div>
+    <h2>Crescer rápido sem cultura forte cria uma empresa que funciona apesar das pessoas — não por causa delas.</h2>
+    <p>Você sente isso nas reuniões onde as decisões não avançam. Nos talentos que saem sem você entender por quê. No distanciamento entre a sua visão e o que o time realmente faz no dia a dia. Na sensação de que <strong>a empresa cresceu mas a coesão não acompanhou.</strong></p>
+    <ul class="problem-list">
+      <li>A cultura que você quer não chegou até os times — ficou na apresentação do onboarding</li>
+      <li>Líderes que gerenciam tarefas mas não engajam pessoas</li>
+      <li>Times que trabalham lado a lado mas não cooperam de verdade</li>
+      <li>Decisões centralizadas em você — porque a autonomia sem alinhamento deu errado antes</li>
+      <li>Dificuldade de manter o senso de propósito e pertencimento com a empresa crescendo</li>
+      <li>Inovação que depende de você ter a ideia — o time não sabe como gerar sozinho</li>
+    </ul>
+  </div>
+
+  <!-- PROPOSTA -->
+  <div class="block reveal">
+    <div class="sec-label">O que o Nó-Somos faz pela sua empresa</div>
+    <h2>Tecemos a cultura cooperativa que faz sua empresa crescer sem perder a essência.</h2>
+    <p>Não somos uma consultoria que entrega diagnóstico e vai embora. Trabalhamos <strong>dentro</strong> da sua empresa, com as suas pessoas, criando as condições para que a inteligência coletiva — que já existe no seu time — passe a gerar resultado real.</p>
+    <p>Nosso trabalho vai do macro ao micro: da revisão de como a empresa se governa até as reuniões do dia a dia. E sempre começa pela escuta — do dono, das lideranças, das pessoas.</p>
+
+    <div class="thread-diagram">
+      <h3>Como entramos na sua empresa</h3>
+      <div class="thread-steps">
+        <div class="thread-step">
+          <div class="t-dot">1</div>
+          <div class="t-label">Escuta do Dono</div>
+          <div class="t-sub">Entendemos sua visão, seus medos e onde a empresa precisa chegar.</div>
+        </div>
+        <div class="thread-step">
+          <div class="t-dot">2</div>
+          <div class="t-label">Leitura da Cultura</div>
+          <div class="t-sub">Mapeamos o que já existe, o que fortalece e o que precisa mudar.</div>
+        </div>
+        <div class="thread-step">
+          <div class="t-dot">3</div>
+          <div class="t-label">Intervenções Cirúrgicas</div>
+          <div class="t-sub">Cada ação é desenhada para o momento e o time específico.</div>
+        </div>
+        <div class="thread-step">
+          <div class="t-dot">4</div>
+          <div class="t-label">Cultura que Fica</div>
+          <div class="t-sub">Os novos padrões viram rotina — não dependem mais de nós para existir.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="block reveal">
+    <div class="sec-label">Onde podemos começar</div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">🧬</div>
+        <div class="product-name">Design Organizacional</div>
+        <div class="product-desc">Revisão da cultura, governança e liderança da empresa. Para quem quer crescer com identidade — sem perder o que faz a empresa ser o que é.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🌿</div>
+        <div class="product-name">Liderança, Cultura e Encantamento</div>
+        <div class="product-desc">Forma líderes que inspiram, engajam e entregam uma experiência extraordinária para clientes e para o próprio time. A cultura começa na liderança.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">⚡</div>
+        <div class="product-name">Sprint Cooperativo</div>
+        <div class="product-desc">Resolve um desafio estratégico usando a inteligência coletiva do time. Rápido, concreto, com entregável real. Bom ponto de entrada para conhecer o método.</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🎓</div>
+        <div class="product-name">Workshops & Treinamentos</div>
+        <div class="product-desc">Módulos temáticos para necessidades específicas: inovação, conflito, comunicação, liderança. Flexíveis e sempre adaptados à realidade da sua empresa.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIFERENCIAIS -->
+  <div class="block reveal">
+    <div class="sec-label">Por que o Nó-Somos é diferente</div>
+    <h2>Não trazemos respostas prontas. Destravamos as respostas que já existem no seu time.</h2>
+    <p>Lucas Porto é engenheiro de formação, facilitador por vocação e tecelão por missão. Com formação em Pedagogia da Cooperação, Metodologias Ágeis, Pensamento Sistêmico e Aprendizagem Experiencial, o trabalho do Nó-Somos integra rigor metodológico com presença humana real.</p>
+    <p>Somos itinerantes — chegamos até você. Ubatuba é nossa sede e nosso laboratório vivo, mas atuamos em todo o litoral de SP e RJ, interior de SP, MG e RJ. <strong>E quando o desafio pede imersão, o litoral vira recurso.</strong></p>
+  </div>
+
+  <!-- FUNDAMENTOS -->
+  <div class="block reveal">
+    <div class="sec-label">Fundamentos do trabalho</div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-name">Pedagogia da Cooperação</div>
+        <div class="kpi-desc">Pós-graduação. Princípios, procedimentos e processos da cultura cooperativa sistematizados pelo Projeto Cooperação (BR).</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Pensamento Sistêmico</div>
+        <div class="kpi-desc">Leitura de polaridades, alavancas e interdependências. Enxergamos o que está por baixo do problema aparente.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Metodologias Ágeis</div>
+        <div class="kpi-desc">Scrum Master certificado. Efetividade como equilíbrio entre eficiência e eficácia — sem burocracia, sem caos.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Aprendizagem Experiencial</div>
+        <div class="kpi-desc">As pessoas aprendem fazendo, não ouvindo. Cada intervenção é vivida — não apresentada.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Rede de Especialistas</div>
+        <div class="kpi-desc">Projetos maiores acionam uma rede de facilitadores e consultores de diferentes áreas — sem comprometer a qualidade.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">Lúdico é coisa séria</div>
+        <div class="kpi-desc">Jogos cooperativos, dinâmicas e criatividade não são enfeite — são o método. A transformação acontece quando as pessoas baixam a guarda.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block reveal">
+    <blockquote>"Nada sobre nós sem nós. As melhores soluções para os desafios da sua empresa já estão dentro dela — às vezes só precisam de um espaço seguro para emergir."</blockquote>
+    <div class="quote-source">Princípio fundante do Nó-Somos</div>
+  </div>
+
+  <div class="cta-block cta-c reveal">
+    <h3>Uma conversa direta sobre o que você quer construir.</h3>
+    <p>Sem pitch genérico. Uma hora para entender sua empresa, sua visão e onde faz sentido começar a tecer.</p>
+    <a href="https://wa.me/5511930283210" class="cta-btn btn-c">Falar com Lucas Porto</a>
+    <div class="cta-contact">(11) 93028-3210 · @oportodolucas</div>
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Nó-Somos</div>
+  <div class="footer-tagline">Tecendo a inteligência coletiva que transforma organizações.</div>
+  <div class="footer-contact">Lucas Porto · Ubatuba, SP · Itinerante · (11) 93028-3210</div>
+</footer>
+
+<script>
+// scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin:'0px 0px -40px 0px' });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
